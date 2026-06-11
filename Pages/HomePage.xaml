@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="FluFlowMedia.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:FluFlowMedia.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="Transparent"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="48,24" Spacing="32">
+
+            <!-- Header -->
+            <StackPanel Spacing="8">
+                <TextBlock x:Name="AppTitle" x:Uid="HomePage_AppTitle" Style="{StaticResource TitleLargeTextBlockStyle}" />
+                <TextBlock
+                    x:Name="Subtitle"
+                    x:Uid="HomePage_Subtitle"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource BodyTextBlockStyle}" />
+            </StackPanel>
+
+            <!-- FFmpeg Status -->
+            <Border
+                Padding="20"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <FontIcon
+                        Grid.Column="0"
+                        FontSize="28"
+                        Glyph="{x:Bind ViewModel.IsFfmpegInstalled, Mode=OneWay, Converter={StaticResource FfmpegStatusGlyphConverter}}" />
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                        <TextBlock x:Name="SectionHeader" x:Uid="HomePage_SectionHeader" FontWeight="SemiBold" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.FfmpegVersion, Mode=OneWay}" />
+                    </StackPanel>
+
+                    <Button
+                        Grid.Column="2"
+                        Command="{x:Bind ViewModel.DownloadFfmpegCommand}"
+                        Style="{StaticResource AccentButtonStyle}"
+                        Visibility="{x:Bind ViewModel.IsFfmpegInstalled, Mode=OneWay, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE896;" />
+                                <TextBlock x:Name="InstallButton" x:Uid="HomePage_InstallButton" />
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Download Progress -->
+            <Border
+                Padding="20"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Visibility="{x:Bind ViewModel.IsDownloading, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="DownloadingLabel" x:Uid="HomePage_DownloadingLabel" FontWeight="SemiBold" />
+                    <ProgressBar
+                        Maximum="100"
+                        Value="{x:Bind ViewModel.DownloadProgress, Mode=OneWay}" />
+                    <TextBlock
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="{x:Bind ViewModel.DownloadProgress, Mode=OneWay}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Quick Actions -->
+            <StackPanel Spacing="12">
+                <TextBlock x:Name="QuickActions" x:Uid="HomePage_QuickActions" FontWeight="SemiBold" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button Command="{x:Bind ViewModel.CreateNewProfileCommand}">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE710;" />
+                                <TextBlock x:Name="NewProfile" x:Uid="HomePage_NewProfile" />
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                    <Button Command="{x:Bind ViewModel.ImportProfileCommand}">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE8B5;" />
+                                <TextBlock x:Name="ImportProfile" x:Uid="HomePage_ImportProfile" />
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Recent Profiles -->
+            <StackPanel Spacing="16">
+                <TextBlock x:Name="RecentProfiles" x:Uid="HomePage_RecentProfiles" FontWeight="SemiBold" Style="{StaticResource SubtitleTextBlockStyle}" />
+
+                <ListView
+                    x:Name="RecentProfilesList"
+                    IsItemClickEnabled="True"
+                    ItemClick="OnProfileItemClick"
+                    ItemsSource="{x:Bind ViewModel.RecentProfiles, Mode=OneWay}"
+                    SelectionMode="None">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="Margin" Value="4" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListViewItem">
+                                        <Border
+                                            x:Name="RootBorder"
+                                            Background="{TemplateBinding Background}"
+                                            CornerRadius="8">
+                                            <Border.RenderTransform>
+                                                <ScaleTransform x:Name="ScaleTransform" />
+                                            </Border.RenderTransform>
+                                            <VisualStateManager.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualState x:Name="Normal">
+                                                        <Storyboard>
+                                                            <DoubleAnimation
+                                                                AutoReverse="False"
+                                                                BeginTime="0:0:0"
+                                                                Duration="0:0:0.15"
+                                                                Storyboard.TargetName="ScaleTransform"
+                                                                Storyboard.TargetProperty="ScaleX"
+                                                                To="1.0">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation
+                                                                AutoReverse="False"
+                                                                BeginTime="0:0:0"
+                                                                Duration="0:0:0.15"
+                                                                Storyboard.TargetName="ScaleTransform"
+                                                                Storyboard.TargetProperty="ScaleY"
+                                                                To="1.0">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                        </Storyboard>
+                                                    </VisualState>
+                                                    <VisualState x:Name="PointerOver">
+                                                        <Storyboard>
+                                                            <DoubleAnimation
+                                                                AutoReverse="False"
+                                                                BeginTime="0:0:0"
+                                                                Duration="0:0:0.15"
+                                                                Storyboard.TargetName="ScaleTransform"
+                                                                Storyboard.TargetProperty="ScaleX"
+                                                                To="1.03">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation
+                                                                AutoReverse="False"
+                                                                BeginTime="0:0:0"
+                                                                Duration="0:0:0.15"
+                                                                Storyboard.TargetName="ScaleTransform"
+                                                                Storyboard.TargetProperty="ScaleY"
+                                                                To="1.03">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                        </Storyboard>
+                                                    </VisualState>
+                                                    <VisualState x:Name="Pressed">
+                                                        <Storyboard>
+                                                            <DoubleAnimation
+                                                                AutoReverse="False"
+                                                                BeginTime="0:0:0"
+                                                                Duration="0:0:0.1"
+                                                                Storyboard.TargetName="ScaleTransform"
+                                                                Storyboard.TargetProperty="ScaleX"
+                                                                To="0.97">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation
+                                                                AutoReverse="False"
+                                                                BeginTime="0:0:0"
+                                                                Duration="0:0:0.1"
+                                                                Storyboard.TargetName="ScaleTransform"
+                                                                Storyboard.TargetProperty="ScaleY"
+                                                                To="0.97">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                        </Storyboard>
+                                                    </VisualState>
+                                                </VisualStateGroup>
+                                            </VisualStateManager.VisualStateGroups>
+                                            <ContentPresenter
+                                                x:Name="ContentPresenter"
+                                                Content="{TemplateBinding Content}"
+                                                ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsWrapGrid
+                                MaximumRowsOrColumns="3"
+                                Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ListView.ItemsPanel>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:WorkflowProfile" xmlns:models="using:FluFlowMedia.Models">
+                            <Border
+                                Width="280"
+                                Padding="20"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                                <StackPanel Spacing="8">
+                                    <TextBlock FontWeight="SemiBold" Text="{x:Bind Name}" />
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Text="{x:Bind Description}" />
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}">
+                                        <Run x:Uid="HomePage_Modified" /><Run Text="{x:Bind ModifiedAt}" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <!-- Empty state -->
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Spacing="8"
+                    Visibility="{x:Bind ViewModel.RecentProfiles.Count, Mode=OneWay, Converter={StaticResource EmptyToVisibilityConverter}}">
+                    <FontIcon
+                        HorizontalAlignment="Center"
+                        FontSize="48"
+                        Glyph="&#xE8B5;"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    <TextBlock
+                        x:Name="EmptyState"
+                        x:Uid="HomePage_EmptyState"
+                        HorizontalAlignment="Center"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

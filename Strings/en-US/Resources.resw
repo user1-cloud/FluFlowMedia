@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- MainWindow -->
+  <data name="MainWindow_Tab_Home.Content" xml:space="preserve"><value>Home</value></data>
+  <data name="MainWindow_Tab_Workflow.Content" xml:space="preserve"><value>Workflow</value></data>
+  <data name="MainWindow_Tab_Settings.Content" xml:space="preserve"><value>Settings</value></data>
+
+  <!-- HomePage -->
+  <data name="HomePage_AppTitle.Text" xml:space="preserve"><value>FluFlow Media</value></data>
+  <data name="HomePage_Subtitle.Text" xml:space="preserve"><value>Visual FFmpeg Workflow Editor</value></data>
+  <data name="HomePage_SectionHeader.Text" xml:space="preserve"><value>FFmpeg Engine</value></data>
+  <data name="HomePage_InstallButton.Text" xml:space="preserve"><value>Install FFmpeg</value></data>
+  <data name="HomePage_DownloadingLabel.Text" xml:space="preserve"><value>Downloading FFmpeg...</value></data>
+  <data name="HomePage_QuickActions.Text" xml:space="preserve"><value>Quick Actions</value></data>
+  <data name="HomePage_NewProfile.Text" xml:space="preserve"><value>New Profile</value></data>
+  <data name="HomePage_ImportProfile.Text" xml:space="preserve"><value>Import Profile</value></data>
+  <data name="HomePage_RecentProfiles.Text" xml:space="preserve"><value>Recent Profiles</value></data>
+  <data name="HomePage_Modified.Text" xml:space="preserve"><value>Modified: </value></data>
+  <data name="HomePage_EmptyState.Text" xml:space="preserve"><value>No profiles yet. Create one to get started.</value></data>
+
+  <!-- AboutPage -->
+  <data name="AboutPage_Title.Text" xml:space="preserve"><value>About</value></data>
+  <data name="AboutPage_Body.Text" xml:space="preserve"><value>This is the About page</value></data>
+
+  <!-- SettingsPage -->
+  <data name="SettingsPage_Title.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsPage_Appearance.Header" xml:space="preserve"><value>Appearance</value></data>
+  <data name="SettingsPage_Appearance.Description" xml:space="preserve"><value>Customize the look and feel</value></data>
+  <data name="SettingsPage_Theme.Header" xml:space="preserve"><value>Theme</value></data>
+  <data name="SettingsPage_Theme.Description" xml:space="preserve"><value>Choose between light, dark, or system theme</value></data>
+  <data name="SettingsPage_BackgroundMaterial.Header" xml:space="preserve"><value>Background Material</value></data>
+  <data name="SettingsPage_BackgroundMaterial.Description" xml:space="preserve"><value>Select window background material</value></data>
+  <data name="SettingsPage_AccentColor.Header" xml:space="preserve"><value>Accent Color</value></data>
+  <data name="SettingsPage_AccentColor.Description" xml:space="preserve"><value>Pick an accent color for the app</value></data>
+  <data name="SettingsPage_CornerRadius.Header" xml:space="preserve"><value>Corner Radius</value></data>
+  <data name="SettingsPage_CornerRadius.Description" xml:space="preserve"><value>Adjust window corner roundness</value></data>
+  <data name="SettingsPage_Output.Header" xml:space="preserve"><value>Output</value></data>
+  <data name="SettingsPage_Output.Description" xml:space="preserve"><value>Default output settings</value></data>
+  <data name="SettingsPage_OutputDirectory.Header" xml:space="preserve"><value>Output Directory</value></data>
+  <data name="SettingsPage_OutputDirectory.Description" xml:space="preserve"><value>Default directory for output files</value></data>
+  <data name="SettingsPage_Navigation.Header" xml:space="preserve"><value>Navigation</value></data>
+  <data name="SettingsPage_PaneDisplayMode.Header" xml:space="preserve"><value>Pane Display Mode</value></data>
+  <data name="SettingsPage_PaneDisplayMode.Description" xml:space="preserve"><value>Change how the sidebar navigation appears</value></data>
+  <data name="SettingsPage_About.Header" xml:space="preserve"><value>About</value></data>
+  <data name="SettingsPage_Version.Header" xml:space="preserve"><value>Version</value></data>
+  <data name="SettingsPage_Version.Description" xml:space="preserve"><value>FluFlow Media — A modern FFmpeg GUI for Windows 11</value></data>
+  <data name="SettingsPage_Framework.Header" xml:space="preserve"><value>Framework</value></data>
+  <data name="SettingsPage_Framework.Description" xml:space="preserve"><value>WinUI 3 + .NET 10</value></data>
+  <data name="SettingsPage_ResetButton.Text" xml:space="preserve"><value>Restore Defaults</value></data>
+  <data name="SettingsPage_Language.Header" xml:space="preserve"><value>Language</value></data>
+  <data name="SettingsPage_Language.Description" xml:space="preserve"><value>Select display language</value></data>
+  <data name="SettingsPage_SelectLanguage.Header" xml:space="preserve"><value>Display Language</value></data>
+  <data name="SettingsPage_SelectLanguage.Description" xml:space="preserve"><value>Choose display language, changes apply immediately</value></data>
+
+  <!-- WorkflowEditorPage -->
+  <data name="WorkflowEditor_New.Text" xml:space="preserve"><value>New</value></data>
+  <data name="WorkflowEditor_Save.Text" xml:space="preserve"><value>Save</value></data>
+  <data name="WorkflowEditor_CategoryInputs.Text" xml:space="preserve"><value>INPUTS</value></data>
+  <data name="WorkflowEditor_CategoryProcessing.Text" xml:space="preserve"><value>PROCESSING</value></data>
+  <data name="WorkflowEditor_CategoryOutputs.Text" xml:space="preserve"><value>OUTPUTS</value></data>
+  <data name="WorkflowEditor_ZoomIn.ToolTipService.ToolTip" xml:space="preserve"><value>Zoom In</value></data>
+  <data name="WorkflowEditor_ZoomOut.ToolTipService.ToolTip" xml:space="preserve"><value>Zoom Out</value></data>
+  <data name="WorkflowEditor_ResetZoom.ToolTipService.ToolTip" xml:space="preserve"><value>Reset Zoom</value></data>
+  <data name="WorkflowEditor_Run.Text" xml:space="preserve"><value>Run</value></data>
+  <data name="WorkflowEditor_CommandPreview.Text" xml:space="preserve"><value>Command Preview</value></data>
+  <data name="WorkflowEditor_CopyCommand.ToolTipService.ToolTip" xml:space="preserve"><value>Copy command</value></data>
+  <data name="WorkflowEditor_CategoryCustom.Text" xml:space="preserve"><value>CUSTOM</value></data>
+
+  <!-- WorkflowNodeControl -->
+  <data name="NodeControl_Delete.Text" xml:space="preserve"><value>Delete</value></data>
+
+  <!-- Dialog Buttons -->
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>No</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Cancel</value></data>
+
+  <!-- Status / Messages -->
+  <data name="Ffmpeg_NotDetected" xml:space="preserve"><value>Not detected</value></data>
+  <data name="Home_NewProfileTitle" xml:space="preserve"><value>New Profile</value></data>
+  <data name="Home_EnterProfileName" xml:space="preserve"><value>Enter profile name...</value></data>
+  <data name="Home_SaveProfileTitle" xml:space="preserve"><value>Save Profile</value></data>
+  <data name="Home_Success" xml:space="preserve"><value>Success</value></data>
+  <data name="Home_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Home_FfmpegInstalled" xml:space="preserve"><value>FFmpeg installed to:
+{0}</value></data>
+  <data name="Home_FailedToDownload" xml:space="preserve"><value>Failed to download FFmpeg.</value></data>
+  <data name="Home_DownloadFailed" xml:space="preserve"><value>Download failed: {0}</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>FFmpeg Missing</value></data>
+  <data name="Ffmpeg_NotInstalledMessage" xml:space="preserve"><value>FFmpeg is not installed. Please download it from the Home page.</value></data>
+  <data name="Ffmpeg_NotFoundAt" xml:space="preserve"><value>FFmpeg not found at: {0}</value></data>
+  <data name="Execution_Starting" xml:space="preserve"><value>Starting...</value></data>
+  <data name="Execution_Processing" xml:space="preserve"><value>Processing... {0}% — Speed: {1:F1}x</value></data>
+  <data name="Execution_Completed" xml:space="preserve"><value>Completed!</value></data>
+  <data name="Editor_Untitled" xml:space="preserve"><value>Untitled</value></data>
+  <data name="Drag_AddNode" xml:space="preserve"><value>Add node</value></data>
+
+  <!-- Settings Value Names -->
+  <data name="Theme_System" xml:space="preserve"><value>System</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Material_Mica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Material_MicaAlt" xml:space="preserve"><value>Mica Alt</value></data>
+  <data name="Material_Acrylic" xml:space="preserve"><value>Acrylic</value></data>
+  <data name="Material_Solid" xml:space="preserve"><value>Solid</value></data>
+  <data name="Accent_System" xml:space="preserve"><value>System</value></data>
+  <data name="Accent_Red" xml:space="preserve"><value>Red</value></data>
+  <data name="Accent_Blue" xml:space="preserve"><value>Blue</value></data>
+  <data name="Accent_Green" xml:space="preserve"><value>Green</value></data>
+  <data name="Accent_Purple" xml:space="preserve"><value>Purple</value></data>
+  <data name="Nav_Compact" xml:space="preserve"><value>Compact</value></data>
+  <data name="Nav_Expanded" xml:space="preserve"><value>Expanded</value></data>
+  <data name="Nav_Minimal" xml:space="preserve"><value>Minimal</value></data>
+  <data name="Nav_Top" xml:space="preserve"><value>Top</value></data>
+  <data name="Lang_English" xml:space="preserve"><value>English</value></data>
+  <data name="Lang_Chinese" xml:space="preserve"><value>中文</value></data>
+
+  <!-- Node Display Names -->
+  <data name="Node_file_input_DisplayName" xml:space="preserve"><value>File Input</value></data>
+  <data name="Node_file_input_Description" xml:space="preserve"><value>Input a local media file</value></data>
+  <data name="Node_image_input_DisplayName" xml:space="preserve"><value>Image Input</value></data>
+  <data name="Node_image_input_Description" xml:space="preserve"><value>Input an image file</value></data>
+  <data name="Node_audio_input_DisplayName" xml:space="preserve"><value>Audio Input</value></data>
+  <data name="Node_audio_input_Description" xml:space="preserve"><value>Input an audio file</value></data>
+  <data name="Node_scale_DisplayName" xml:space="preserve"><value>Scale</value></data>
+  <data name="Node_scale_Description" xml:space="preserve"><value>Resize video</value></data>
+  <data name="Node_crop_DisplayName" xml:space="preserve"><value>Crop</value></data>
+  <data name="Node_crop_Description" xml:space="preserve"><value>Crop video region</value></data>
+  <data name="Node_trim_DisplayName" xml:space="preserve"><value>Trim</value></data>
+  <data name="Node_trim_Description" xml:space="preserve"><value>Trim video segment</value></data>
+  <data name="Node_volume_DisplayName" xml:space="preserve"><value>Volume</value></data>
+  <data name="Node_volume_Description" xml:space="preserve"><value>Adjust audio volume</value></data>
+  <data name="Node_flip_DisplayName" xml:space="preserve"><value>Flip</value></data>
+  <data name="Node_flip_Description" xml:space="preserve"><value>Flip video horizontally or vertically</value></data>
+  <data name="Node_fade_DisplayName" xml:space="preserve"><value>Fade</value></data>
+  <data name="Node_fade_Description" xml:space="preserve"><value>Fade video/audio in or out</value></data>
+  <data name="Node_speed_DisplayName" xml:space="preserve"><value>Speed</value></data>
+  <data name="Node_speed_Description" xml:space="preserve"><value>Change playback speed (video + audio)</value></data>
+  <data name="Node_concat_DisplayName" xml:space="preserve"><value>Concat</value></data>
+  <data name="Node_concat_Description" xml:space="preserve"><value>Concatenate two video/audio streams</value></data>
+  <data name="Node_rotate_DisplayName" xml:space="preserve"><value>Rotate</value></data>
+  <data name="Node_rotate_Description" xml:space="preserve"><value>Rotate video by 90/180/270 or custom angle</value></data>
+  <data name="Node_fps_DisplayName" xml:space="preserve"><value>Frame Rate</value></data>
+  <data name="Node_fps_Description" xml:space="preserve"><value>Change video frame rate</value></data>
+  <data name="Node_eq_DisplayName" xml:space="preserve"><value>Color EQ</value></data>
+  <data name="Node_eq_Description" xml:space="preserve"><value>Adjust brightness, contrast, saturation, gamma</value></data>
+  <data name="Node_pad_DisplayName" xml:space="preserve"><value>Pad</value></data>
+  <data name="Node_pad_Description" xml:space="preserve"><value>Add padding / letterboxing</value></data>
+  <data name="Node_reverse_DisplayName" xml:space="preserve"><value>Reverse</value></data>
+  <data name="Node_reverse_Description" xml:space="preserve"><value>Reverse video and audio playback</value></data>
+  <data name="Node_loudnorm_DisplayName" xml:space="preserve"><value>Loudnorm</value></data>
+  <data name="Node_loudnorm_Description" xml:space="preserve"><value>Normalize audio loudness (EBU R128)</value></data>
+  <data name="Node_adelay_DisplayName" xml:space="preserve"><value>Audio Delay</value></data>
+  <data name="Node_adelay_Description" xml:space="preserve"><value>Delay audio by milliseconds</value></data>
+  <data name="Node_file_output_DisplayName" xml:space="preserve"><value>File Output</value></data>
+  <data name="Node_file_output_Description" xml:space="preserve"><value>Output to file</value></data>
+  <data name="Node_audio_output_DisplayName" xml:space="preserve"><value>Audio Output</value></data>
+  <data name="Node_audio_output_Description" xml:space="preserve"><value>Output audio only</value></data>
+  <data name="Node_image_output_DisplayName" xml:space="preserve"><value>Image Output</value></data>
+  <data name="Node_image_output_Description" xml:space="preserve"><value>Output image sequence</value></data>
+  <data name="Node_subtitle_output_DisplayName" xml:space="preserve"><value>Subtitle Output</value></data>
+  <data name="Node_subtitle_output_Description" xml:space="preserve"><value>Extract subtitles</value></data>
+
+  <!-- Port Names -->
+  <data name="Port_Video" xml:space="preserve"><value>Video</value></data>
+  <data name="Port_Audio" xml:space="preserve"><value>Audio</value></data>
+  <data name="Port_Subtitle" xml:space="preserve"><value>Subtitle</value></data>
+  <data name="Port_Video1" xml:space="preserve"><value>Video 1</value></data>
+  <data name="Port_Video2" xml:space="preserve"><value>Video 2</value></data>
+  <data name="Port_Audio1" xml:space="preserve"><value>Audio 1</value></data>
+  <data name="Port_Audio2" xml:space="preserve"><value>Audio 2</value></data>
+
+  <!-- Parameter Labels -->
+  <data name="Param_filePath" xml:space="preserve"><value>File Path</value></data>
+  <data name="Param_width" xml:space="preserve"><value>Width</value></data>
+  <data name="Param_height" xml:space="preserve"><value>Height</value></data>
+  <data name="Param_w" xml:space="preserve"><value>Width</value></data>
+  <data name="Param_h" xml:space="preserve"><value>Height</value></data>
+  <data name="Param_x" xml:space="preserve"><value>X</value></data>
+  <data name="Param_y" xml:space="preserve"><value>Y</value></data>
+  <data name="Param_format" xml:space="preserve"><value>Format</value></data>
+  <data name="Param_codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Param_crf" xml:space="preserve"><value>CRF</value></data>
+  <data name="Param_bitrate" xml:space="preserve"><value>Bitrate</value></data>
+  <data name="Param_outputName" xml:space="preserve"><value>Output Name</value></data>
+  <data name="Param_start" xml:space="preserve"><value>Start</value></data>
+  <data name="Param_end" xml:space="preserve"><value>End</value></data>
+  <data name="Param_duration" xml:space="preserve"><value>Duration</value></data>
+  <data name="Param_speed" xml:space="preserve"><value>Speed</value></data>
+  <data name="Param_volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Param_direction" xml:space="preserve"><value>Direction</value></data>
+  <data name="Param_type" xml:space="preserve"><value>Type</value></data>
+  <data name="Param_angle" xml:space="preserve"><value>Angle</value></data>
+  <data name="Param_custom_angle" xml:space="preserve"><value>Custom Angle</value></data>
+  <data name="Param_fps" xml:space="preserve"><value>FPS</value></data>
+  <data name="Param_brightness" xml:space="preserve"><value>Brightness</value></data>
+  <data name="Param_contrast" xml:space="preserve"><value>Contrast</value></data>
+  <data name="Param_saturation" xml:space="preserve"><value>Saturation</value></data>
+  <data name="Param_gamma" xml:space="preserve"><value>Gamma</value></data>
+  <data name="Param_color" xml:space="preserve"><value>Color</value></data>
+  <data name="Param_delay" xml:space="preserve"><value>Delay (ms)</value></data>
+  <data name="Param_target" xml:space="preserve"><value>Target LUFS</value></data>
+
+  <!-- Quick Parameters -->
+  <data name="WorkflowEditor_QuickParams.Text" xml:space="preserve"><value>Params</value></data>
+  <data name="WorkflowEditor_CategoryPublished.Text" xml:space="preserve"><value>PUBLISHED</value></data>
+  <data name="WorkflowEditor_PublishAsNode.Text" xml:space="preserve"><value>Publish as Node</value></data>
+  <data name="QuickParam_PinTooltip" xml:space="preserve"><value>Pin to toolbar</value></data>
+  <data name="QuickParam_Pinned" xml:space="preserve"><value>Pinned</value></data>
+  <data name="QuickParam_NamePrompt" xml:space="preserve"><value>Name this parameter</value></data>
+  <data name="QuickParam_RemoveTooltip" xml:space="preserve"><value>Remove</value></data>
+  <data name="WorkflowEditor_NoQuickParams" xml:space="preserve"><value>No parameters pinned. Click the pin icon on a node parameter to add one.</value></data>
+  <data name="Dependency_SelfReference" xml:space="preserve"><value>Cannot add a node that references the current profile itself.</value></data>
+  <data name="Dependency_Circular" xml:space="preserve"><value>Cannot add "{0}" because it depends on the current profile "{1}", creating a circular dependency.</value></data>
+  <data name="NodeControl_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="NodeControl_Cancel" xml:space="preserve"><value>Cancel</value></data>
+
+  <!-- Custom Node Editor -->
+  <data name="CustomNode_NewNode.Text" xml:space="preserve"><value>New Custom Node</value></data>
+  <data name="CustomNode_EditNode.Text" xml:space="preserve"><value>Edit</value></data>
+  <data name="CustomNode_DeleteNode.Text" xml:space="preserve"><value>Delete</value></data>
+  <data name="CustomNode_EditorTitle" xml:space="preserve"><value>Custom Node Editor</value></data>
+  <data name="CustomNode_Name.Header" xml:space="preserve"><value>Name</value></data>
+  <data name="CustomNode_Description.Header" xml:space="preserve"><value>Description</value></data>
+  <data name="CustomNode_Category.Header" xml:space="preserve"><value>Category</value></data>
+  <data name="CustomNode_InputPorts.Header" xml:space="preserve"><value>Input Ports</value></data>
+  <data name="CustomNode_OutputPorts.Header" xml:space="preserve"><value>Output Ports</value></data>
+  <data name="CustomNode_Parameters.Header" xml:space="preserve"><value>Parameters</value></data>
+  <data name="CustomNode_AddInputPort" xml:space="preserve"><value>Add Input Port</value></data>
+  <data name="CustomNode_AddOutputPort" xml:space="preserve"><value>Add Output Port</value></data>
+  <data name="CustomNode_AddParameter" xml:space="preserve"><value>Add Parameter</value></data>
+  <data name="CustomNode_PortName.Header" xml:space="preserve"><value>Port Name</value></data>
+  <data name="CustomNode_DataType.Header" xml:space="preserve"><value>Data Type</value></data>
+  <data name="CustomNode_ParamKey.Header" xml:space="preserve"><value>Key</value></data>
+  <data name="CustomNode_DefaultValue.Header" xml:space="preserve"><value>Default Value</value></data>
+  <data name="CustomNode_DeleteConfirm.Title" xml:space="preserve"><value>Delete Custom Node</value></data>
+  <data name="CustomNode_DeleteConfirm.Message" xml:space="preserve"><value>Delete this custom node? This cannot be undone.</value></data>
+  <data name="CustomNode_AtLeastOnePort" xml:space="preserve"><value>At least one input or output port is required.</value></data>
+
+  <!-- External Interface Nodes -->
+  <data name="WorkflowEditor_CategoryExternalInterface.Text" xml:space="preserve"><value>INTERFACE</value></data>
+  <data name="Node_external_input_DisplayName" xml:space="preserve"><value>External Input</value></data>
+  <data name="Node_external_input_Description" xml:space="preserve"><value>Defines input ports of the published node. Connect its output ports to processing nodes.</value></data>
+  <data name="Node_external_output_DisplayName" xml:space="preserve"><value>External Output</value></data>
+  <data name="Node_external_output_Description" xml:space="preserve"><value>Defines output ports of the published node. Connect processing nodes to its input ports.</value></data>
+  <data name="ExternalInterface_InputPorts" xml:space="preserve"><value>Input Ports</value></data>
+  <data name="ExternalInterface_OutputPorts" xml:space="preserve"><value>Output Ports</value></data>
+</root>

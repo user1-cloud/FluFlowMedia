@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="FluFlowMedia.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="using:FluFlowMedia.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <ResourceDictionary>
+                    <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+                    <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+                    <conv:AccentColorToBrushConverter x:Key="AccentColorToBrushConverter" />
+                    <conv:MaterialToIndexConverter x:Key="MaterialToIndexConverter" />
+                    <conv:ThemeToIndexConverter x:Key="ThemeToIndexConverter" />
+                    <conv:AccentToIndexConverter x:Key="AccentToIndexConverter" />
+                    <conv:NavDisplayModeToIndexConverter x:Key="NavDisplayModeToIndexConverter" />
+                    <conv:NodeCategoryToColorConverter x:Key="NodeCategoryToColorConverter" />
+                    <conv:PortDataTypeToColorConverter x:Key="PortDataTypeToColorConverter" />
+                    <conv:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+                    <conv:EmptyToVisibilityConverter x:Key="EmptyToVisibilityConverter" />
+                    <conv:FfmpegStatusGlyphConverter x:Key="FfmpegStatusGlyphConverter" />
+                </ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

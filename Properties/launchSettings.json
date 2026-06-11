@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "FluentFFmpeg (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "FluentFFmpeg (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
