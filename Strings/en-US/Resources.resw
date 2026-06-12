@@ -30,6 +30,8 @@
   <data name="HomePage_RecentProfiles.Text" xml:space="preserve"><value>Recent Profiles</value></data>
   <data name="HomePage_Modified.Text" xml:space="preserve"><value>Modified: </value></data>
   <data name="HomePage_EmptyState.Text" xml:space="preserve"><value>No profiles yet. Create one to get started.</value></data>
+  <data name="Home_DeleteProfileTitle" xml:space="preserve"><value>Delete Profile</value></data>
+  <data name="Home_DeleteProfileMessage" xml:space="preserve"><value>Are you sure you want to delete "{0}"? This action cannot be undone.</value></data>
 
   <!-- AboutPage -->
   <data name="AboutPage_Title.Text" xml:space="preserve"><value>About</value></data>
@@ -165,6 +167,16 @@
   <data name="Node_loudnorm_Description" xml:space="preserve"><value>Normalize audio loudness (EBU R128)</value></data>
   <data name="Node_adelay_DisplayName" xml:space="preserve"><value>Audio Delay</value></data>
   <data name="Node_adelay_Description" xml:space="preserve"><value>Delay audio by milliseconds</value></data>
+  <data name="Node_hstack_DisplayName" xml:space="preserve"><value>Horizontal Stack</value></data>
+  <data name="Node_hstack_Description" xml:space="preserve"><value>Stack videos horizontally side by side</value></data>
+  <data name="Node_vstack_DisplayName" xml:space="preserve"><value>Vertical Stack</value></data>
+  <data name="Node_vstack_Description" xml:space="preserve"><value>Stack videos vertically top to bottom</value></data>
+  <data name="Node_overlay_DisplayName" xml:space="preserve"><value>Overlay</value></data>
+  <data name="Node_overlay_Description" xml:space="preserve"><value>Overlay one video on top of another</value></data>
+  <data name="Node_xstack_DisplayName" xml:space="preserve"><value>Grid Stack</value></data>
+  <data name="Node_xstack_Description" xml:space="preserve"><value>Stack videos in a custom grid layout</value></data>
+  <data name="Node_amix_DisplayName" xml:space="preserve"><value>Audio Mix</value></data>
+  <data name="Node_amix_Description" xml:space="preserve"><value>Mix multiple audio streams together</value></data>
   <data name="Node_file_output_DisplayName" xml:space="preserve"><value>File Output</value></data>
   <data name="Node_file_output_Description" xml:space="preserve"><value>Output to file</value></data>
   <data name="Node_audio_output_DisplayName" xml:space="preserve"><value>Audio Output</value></data>
@@ -249,6 +261,7 @@
   <data name="CustomNode_DeleteConfirm.Title" xml:space="preserve"><value>Delete Custom Node</value></data>
   <data name="CustomNode_DeleteConfirm.Message" xml:space="preserve"><value>Delete this custom node? This cannot be undone.</value></data>
   <data name="CustomNode_AtLeastOnePort" xml:space="preserve"><value>At least one input or output port is required.</value></data>
+  <data name="CustomNode_FilterTemplate.Header" xml:space="preserve"><value>Filter Template</value></data>
 
   <!-- External Interface Nodes -->
   <data name="WorkflowEditor_CategoryExternalInterface.Text" xml:space="preserve"><value>INTERFACE</value></data>

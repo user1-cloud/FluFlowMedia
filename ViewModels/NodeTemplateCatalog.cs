@@ -5,7 +5,7 @@ namespace FluFlowMedia.ViewModels;
 
 public static class NodeTemplateCatalog
 {
-    public static List<NodeTemplate> CreateAll(ILocalizationService loc) => new()
+    public static List<NodeTemplate> CreateAll(LocalizationService loc) => new()
     {
         // --- Input Nodes ---
         new NodeTemplate
@@ -214,6 +214,73 @@ public static class NodeTemplateCatalog
             DefaultParameters = new() { ["delay"] = "0" }
         },
 
+        // --- Multi-input nodes ---
+        new NodeTemplate
+        {
+            NodeType = "hstack", DisplayName = loc["Node_hstack_DisplayName"], Category = NodeCategory.Processing,
+            Description = loc["Node_hstack_Description"],
+            IconGlyph = "",
+            DefaultInputPorts = new()
+            {
+                new() { Name = loc["Port_Video1"], Direction = PortDirection.Input, DataType = PortDataType.Video },
+                new() { Name = loc["Port_Video2"], Direction = PortDirection.Input, DataType = PortDataType.Video }
+            },
+            DefaultOutputPorts = new() { new() { Name = loc["Port_Video"], Direction = PortDirection.Output, DataType = PortDataType.Video } },
+            DefaultParameters = new() { ["inputs"] = "2" }
+        },
+        new NodeTemplate
+        {
+            NodeType = "vstack", DisplayName = loc["Node_vstack_DisplayName"], Category = NodeCategory.Processing,
+            Description = loc["Node_vstack_Description"],
+            IconGlyph = "",
+            DefaultInputPorts = new()
+            {
+                new() { Name = loc["Port_Video1"], Direction = PortDirection.Input, DataType = PortDataType.Video },
+                new() { Name = loc["Port_Video2"], Direction = PortDirection.Input, DataType = PortDataType.Video }
+            },
+            DefaultOutputPorts = new() { new() { Name = loc["Port_Video"], Direction = PortDirection.Output, DataType = PortDataType.Video } },
+            DefaultParameters = new() { ["inputs"] = "2" }
+        },
+        new NodeTemplate
+        {
+            NodeType = "overlay", DisplayName = loc["Node_overlay_DisplayName"], Category = NodeCategory.Processing,
+            Description = loc["Node_overlay_Description"],
+            IconGlyph = "",
+            DefaultInputPorts = new()
+            {
+                new() { Name = loc["Port_Video1"] /* background */, Direction = PortDirection.Input, DataType = PortDataType.Video },
+                new() { Name = loc["Port_Video2"] /* overlay */, Direction = PortDirection.Input, DataType = PortDataType.Video }
+            },
+            DefaultOutputPorts = new() { new() { Name = loc["Port_Video"], Direction = PortDirection.Output, DataType = PortDataType.Video } },
+            DefaultParameters = new() { ["x"] = "0", ["y"] = "0" }
+        },
+        new NodeTemplate
+        {
+            NodeType = "xstack", DisplayName = loc["Node_xstack_DisplayName"], Category = NodeCategory.Processing,
+            Description = loc["Node_xstack_Description"],
+            IconGlyph = "",
+            DefaultInputPorts = new()
+            {
+                new() { Name = loc["Port_Video1"], Direction = PortDirection.Input, DataType = PortDataType.Video },
+                new() { Name = loc["Port_Video2"], Direction = PortDirection.Input, DataType = PortDataType.Video }
+            },
+            DefaultOutputPorts = new() { new() { Name = loc["Port_Video"], Direction = PortDirection.Output, DataType = PortDataType.Video } },
+            DefaultParameters = new() { ["grid"] = "2x1" }
+        },
+        new NodeTemplate
+        {
+            NodeType = "amix", DisplayName = loc["Node_amix_DisplayName"], Category = NodeCategory.Processing,
+            Description = loc["Node_amix_Description"],
+            IconGlyph = "",
+            DefaultInputPorts = new()
+            {
+                new() { Name = loc["Port_Audio1"], Direction = PortDirection.Input, DataType = PortDataType.Audio },
+                new() { Name = loc["Port_Audio2"], Direction = PortDirection.Input, DataType = PortDataType.Audio }
+            },
+            DefaultOutputPorts = new() { new() { Name = loc["Port_Audio"], Direction = PortDirection.Output, DataType = PortDataType.Audio } },
+            DefaultParameters = new() { ["inputs"] = "2" }
+        },
+
         // --- External Interface Nodes ---
         new NodeTemplate
         {
@@ -269,16 +336,5 @@ public static class NodeTemplateCatalog
             },
             DefaultParameters = new() { ["format"] = "PNG", ["outputName"] = "output" }
         },
-        new NodeTemplate
-        {
-            NodeType = "subtitle_output", DisplayName = loc["Node_subtitle_output_DisplayName"], Category = NodeCategory.Output,
-            Description = loc["Node_subtitle_output_Description"],
-            IconGlyph = "",
-            DefaultInputPorts = new()
-            {
-                new() { Name = loc["Port_Subtitle"], Direction = PortDirection.Input, DataType = PortDataType.Subtitle }
-            },
-            DefaultParameters = new() { ["format"] = "SRT", ["outputName"] = "output" }
-        }
     };
 }

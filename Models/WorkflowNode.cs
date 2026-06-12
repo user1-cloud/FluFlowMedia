@@ -35,4 +35,32 @@ public class WorkflowNode : INotifyPropertyChanged
 
     protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
+    /// <summary>
+    /// Sync port count when a control parameter (e.g., "inputs") changes.
+    /// Called by the ViewModel after parameter updates.
+    /// </summary>
+    public void SyncDynamicPorts()
+    {
+        // Multi-input nodes: "inputs" parameter controls port count
+        if (Parameters.TryGetValue("inputs", out var nStr) && int.TryParse(nStr, out var n) && n >= 1)
+        {
+            // Determine port data type from existing ports
+            var dt = InputPorts.FirstOrDefault()?.DataType ?? PortDataType.Video;
+            var prefix = dt == PortDataType.Audio ? "Audio" : "Video";
+
+            while (InputPorts.Count < n)
+            {
+                InputPorts.Add(new NodePort
+                {
+                    Name = $"{prefix} {InputPorts.Count + 1}",
+                    Direction = PortDirection.Input,
+                    DataType = dt,
+                    ParentNodeId = Id
+                });
+            }
+            while (InputPorts.Count > n)
+                InputPorts.RemoveAt(InputPorts.Count - 1);
+        }
+    }
 }

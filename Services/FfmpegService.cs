@@ -3,20 +3,12 @@ using FluFlowMedia.Models;
 
 namespace FluFlowMedia.Services;
 
-public interface IFfmpegService
-{
-    Task<FfmpegDetectionResult> DetectAsync();
-    Task<string?> DownloadAsync(IProgress<double>? progress = null);
-    void SetCustomPath(string path);
-    string? GetFfmpegPath();
-}
-
-public class FfmpegService : IFfmpegService
+public class FfmpegService
 {
     private string? _ffmpegPath;
-    private readonly ISettingsService _settings;
+    private readonly SettingsService _settings;
 
-    public FfmpegService(ISettingsService settings)
+    public FfmpegService(SettingsService settings)
     {
         _settings = settings;
         var appSettings = _settings.LoadSettings();

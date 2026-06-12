@@ -4,17 +4,12 @@ using FluFlowMedia.Models;
 
 namespace FluFlowMedia.Services;
 
-public interface IWorkflowExecutionService
+public class WorkflowExecutionService
 {
-    Task<ExecutionProgress> ExecuteAsync(WorkflowGraph graph, IProgress<ExecutionProgress>? progress = null, CancellationToken ct = default);
-}
+    private readonly FfmpegService _ffmpegService;
+    private readonly FfmpegCommandBuilder _commandBuilder;
 
-public class WorkflowExecutionService : IWorkflowExecutionService
-{
-    private readonly IFfmpegService _ffmpegService;
-    private readonly IFfmpegCommandBuilder _commandBuilder;
-
-    public WorkflowExecutionService(IFfmpegService ffmpegService, IFfmpegCommandBuilder commandBuilder)
+    public WorkflowExecutionService(FfmpegService ffmpegService, FfmpegCommandBuilder commandBuilder)
     {
         _ffmpegService = ffmpegService;
         _commandBuilder = commandBuilder;

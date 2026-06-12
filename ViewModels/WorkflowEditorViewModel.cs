@@ -8,13 +8,13 @@ namespace FluFlowMedia.ViewModels;
 
 public partial class WorkflowEditorViewModel : ObservableObject
 {
-    private readonly IWorkflowProfileService _profileService;
-    private readonly IWorkflowExecutionService _executionService;
-    private readonly IFfmpegService _ffmpegService;
-    private readonly IDialogService _dialog;
-    private readonly IFfmpegCommandBuilder _commandBuilder;
-    private readonly ILocalizationService _loc;
-    private readonly ICustomNodeTemplateService _customNodeService;
+    private readonly WorkflowProfileService _profileService;
+    private readonly WorkflowExecutionService _executionService;
+    private readonly FfmpegService _ffmpegService;
+    private readonly DialogService _dialog;
+    private readonly FfmpegCommandBuilder _commandBuilder;
+    private readonly LocalizationService _loc;
+    private readonly CustomNodeTemplateService _customNodeService;
 
     [ObservableProperty]
     public partial ObservableCollection<WorkflowNode> Nodes { get; set; } = new();
@@ -64,16 +64,16 @@ public partial class WorkflowEditorViewModel : ObservableObject
     public List<NodeTemplate> CustomNodeTypes => AvailableNodeTypes.Where(t => t.Category == NodeCategory.Custom).ToList();
     public List<NodeTemplate> ExternalInterfaceNodeTypes => AvailableNodeTypes.Where(t => t.Category == NodeCategory.ExternalInterface).ToList();
 
-    public ILocalizationService Loc => _loc;
+    public LocalizationService Loc => _loc;
 
     public WorkflowEditorViewModel(
-        IWorkflowProfileService profileService,
-        IWorkflowExecutionService executionService,
-        IFfmpegService ffmpegService,
-        IDialogService dialog,
-        IFfmpegCommandBuilder commandBuilder,
-        ILocalizationService loc,
-        ICustomNodeTemplateService customNodeService)
+        WorkflowProfileService profileService,
+        WorkflowExecutionService executionService,
+        FfmpegService ffmpegService,
+        DialogService dialog,
+        FfmpegCommandBuilder commandBuilder,
+        LocalizationService loc,
+        CustomNodeTemplateService customNodeService)
     {
         _profileService = profileService;
         _executionService = executionService;
@@ -136,7 +136,6 @@ public partial class WorkflowEditorViewModel : ObservableObject
     {
         PortDataType.Video => _loc["Port_Video"],
         PortDataType.Audio => _loc["Port_Audio"],
-        PortDataType.Subtitle => _loc["Port_Subtitle"],
         _ => dataType.ToString()
     };
 
@@ -365,9 +364,15 @@ public partial class WorkflowEditorViewModel : ObservableObject
                 ParentNodeId = ""
             })),
             Parameters = new Dictionary<string, string>(template.DefaultParameters),
-            CanvasX = 200 + Nodes.Count * 30 % 400,
-            CanvasY = 100 + Nodes.Count * 25 % 300
+            CanvasX = 200 + Nodes.Count * 40,
+            CanvasY = 100 + Nodes.Count * 30
         };
+
+        // Store filter template and version snapshot for custom nodes
+        if (!string.IsNullOrEmpty(template.FilterTemplate))
+            node.Parameters["_filter_template"] = template.FilterTemplate;
+        if (!string.IsNullOrEmpty(template.Version))
+            node.Parameters["_template_version"] = template.Version;
 
         foreach (var port in node.InputPorts) port.ParentNodeId = node.Id;
         foreach (var port in node.OutputPorts) port.ParentNodeId = node.Id;
@@ -445,8 +450,10 @@ public partial class WorkflowEditorViewModel : ObservableObject
             outputNodes = graph.Nodes.Where(n => n.Category == NodeCategory.Output).ToList();
         if (outputNodes.Count == 0) return new List<string>();
 
-        // Only handle simple linear chains (skip ExternalInterface nodes)
-        foreach (var n in graph.Nodes.Where(n => n.Category != NodeCategory.ExternalInterface))
+        // Only handle simple linear chains (skip boundary nodes: ExternalInterface, Input, Output)
+        foreach (var n in graph.Nodes.Where(n => n.Category != NodeCategory.ExternalInterface
+                                                  && n.Category != NodeCategory.Input
+                                                  && n.Category != NodeCategory.Output))
         {
             if (n.NodeType == "concat") return new List<string>();
             int inCount = graph.Connections.Count(c => c.TargetNodeId == n.Id);
@@ -534,6 +541,11 @@ public partial class WorkflowEditorViewModel : ObservableObject
             CanvasX = Math.Clamp(x - 90, 0, 4000 - 240),
             CanvasY = Math.Clamp(y - 20, 0, 4000 - 120)
         };
+
+        if (!string.IsNullOrEmpty(template.FilterTemplate))
+            node.Parameters["_filter_template"] = template.FilterTemplate;
+        if (!string.IsNullOrEmpty(template.Version))
+            node.Parameters["_template_version"] = template.Version;
 
         foreach (var port in node.InputPorts) port.ParentNodeId = node.Id;
         foreach (var port in node.OutputPorts) port.ParentNodeId = node.Id;
@@ -664,10 +676,10 @@ public partial class WorkflowEditorViewModel : ObservableObject
     {
         if (CurrentProfile == null)
         {
-            var name = await _dialog.ShowInputAsync(_loc["Home_SaveProfileTitle"], _loc["Home_EnterProfileName"]);
-            if (string.IsNullOrWhiteSpace(name)) return;
-            CurrentProfile = _profileService.CreateNewProfile(name);
-            ProfileName = name;
+            if (string.IsNullOrWhiteSpace(ProfileName) || ProfileName == _loc["Editor_Untitled"])
+                ProfileName = await _dialog.ShowInputAsync(_loc["Home_SaveProfileTitle"], _loc["Home_EnterProfileName"]) ?? "";
+            if (string.IsNullOrWhiteSpace(ProfileName)) return;
+            CurrentProfile = _profileService.CreateNewProfile(ProfileName);
         }
 
         CurrentProfile.Name = ProfileName;
@@ -775,6 +787,98 @@ public partial class WorkflowEditorViewModel : ObservableObject
         UpdateGeneratedCommand();
     }
 
+    [RelayCommand]
+    private void AutoLayout() => RunAutoLayout(compact: false);
+
+    [RelayCommand]
+    private void AutoLayoutCompact() => RunAutoLayout(compact: true);
+
+    private void RunAutoLayout(bool compact)
+    {
+        var connectedIds = new HashSet<string>();
+        foreach (var conn in Connections)
+        {
+            connectedIds.Add(conn.SourceNodeId);
+            connectedIds.Add(conn.TargetNodeId);
+        }
+
+        var nodes = Nodes.Where(n => connectedIds.Contains(n.Id)
+            || n.Category is NodeCategory.Input or NodeCategory.Output).ToList();
+        if (nodes.Count == 0) return;
+
+        // Build adjacency list
+        var children = new Dictionary<string, List<string>>();
+        var parents = new Dictionary<string, List<string>>();
+        foreach (var n in nodes)
+        {
+            children[n.Id] = new List<string>();
+            parents[n.Id] = new List<string>();
+        }
+        foreach (var conn in Connections)
+        {
+            if (children.ContainsKey(conn.SourceNodeId) && parents.ContainsKey(conn.TargetNodeId))
+            {
+                children[conn.SourceNodeId].Add(conn.TargetNodeId);
+                parents[conn.TargetNodeId].Add(conn.SourceNodeId);
+            }
+        }
+
+        // Assign layers via longest-path (Sugiyama layer assignment)
+        var layer = new Dictionary<string, int>();
+        foreach (var n in nodes)
+            layer[n.Id] = -1;
+
+        void AssignLayer(string id, int l)
+        {
+            if (l <= layer[id]) return;
+            layer[id] = l;
+            if (children.TryGetValue(id, out var kids))
+                foreach (var kid in kids)
+                    AssignLayer(kid, l + 1);
+        }
+
+        foreach (var n in nodes.Where(n => parents[n.Id].Count == 0 || n.Category == NodeCategory.Input))
+            AssignLayer(n.Id, 0);
+
+        foreach (var n in nodes)
+            if (layer[n.Id] < 0) layer[n.Id] = 0;
+
+        // Group nodes by layer
+        var layers = new Dictionary<int, List<WorkflowNode>>();
+        foreach (var n in nodes)
+        {
+            var l = layer[n.Id];
+            if (!layers.ContainsKey(l)) layers[l] = new List<WorkflowNode>();
+            layers[l].Add(n);
+        }
+
+        // Layout parameters
+        double nodeW = compact ? 160 : 240;
+        double nodeH = compact ? 80 : 120;
+        double xSpacing = compact ? 24 : 48;
+        double ySpacing = compact ? 16 : 40;
+
+        double x = 60, y = 60;
+
+        foreach (var l in layers.OrderBy(kv => kv.Key))
+        {
+            var layerNodes = l.Value;
+            y = 60 + l.Key * (nodeH + ySpacing);
+
+            double layerW = layerNodes.Count * (nodeW + xSpacing) - xSpacing;
+            x = Math.Max(60, 500 - layerW / 2);
+
+            foreach (var node in layerNodes)
+            {
+                node.CanvasX = Math.Clamp(x, 0, 4000 - nodeW);
+                node.CanvasY = Math.Clamp(y, 0, 4000 - nodeH);
+                node.Width = nodeW;
+                node.Height = nodeH;
+                x += nodeW + xSpacing;
+            }
+        }
+    }
+
     public void AddQuickParameter(string nodeId, string paramKey, string displayName)
     {
         if (QuickParameters.Any(q => q.SourceNodeId == nodeId && q.SourceParamKey == paramKey))
@@ -831,6 +935,9 @@ public partial class WorkflowEditorViewModel : ObservableObject
 
     public void UpdateGeneratedCommand()
     {
+        foreach (var node in Nodes)
+            node.SyncDynamicPorts();
+
         foreach (var qp in QuickParameters)
         {
             var node = Nodes.FirstOrDefault(n => n.Id == qp.SourceNodeId);

@@ -2,16 +2,7 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace FluFlowMedia.Services;
 
-public interface INavigationService
-{
-    void SetFrame(Frame frame);
-    void SetNavigationView(NavigationView navView);
-    void NavigateTo(string pageKey, object? parameter = null);
-    void GoBack();
-    bool CanGoBack { get; }
-}
-
-public class NavigationService : INavigationService
+public class NavigationService
 {
     private Frame? _frame;
     private NavigationView? _navView;

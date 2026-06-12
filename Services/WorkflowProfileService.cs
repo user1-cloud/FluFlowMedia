@@ -3,18 +3,7 @@ using FluFlowMedia.Models;
 
 namespace FluFlowMedia.Services;
 
-public interface IWorkflowProfileService
-{
-    Task<List<WorkflowProfile>> LoadAllProfilesAsync();
-    Task<List<WorkflowProfile>> LoadPublishedProfilesAsync();
-    Task SaveProfileAsync(WorkflowProfile profile);
-    Task DeleteProfileAsync(string profileId);
-    Task<WorkflowProfile?> ImportProfileAsync();
-    Task ExportProfileAsync(WorkflowProfile profile);
-    WorkflowProfile CreateNewProfile(string name);
-}
-
-public class WorkflowProfileService : IWorkflowProfileService
+public class WorkflowProfileService
 {
     private static string ProfilesDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FluFlowMedia", "Profiles");
 

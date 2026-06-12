@@ -10,7 +10,7 @@ namespace FluFlowMedia.Views.Controls;
 
 public sealed partial class WorkflowNodeControl : UserControl
 {
-    private readonly ILocalizationService _loc;
+    private readonly LocalizationService _loc;
 
     public static readonly DependencyProperty NodeProperty =
         DependencyProperty.Register(nameof(Node), typeof(WorkflowNode), typeof(WorkflowNodeControl),
@@ -25,7 +25,7 @@ public sealed partial class WorkflowNodeControl : UserControl
     public WorkflowNodeControl()
     {
         InitializeComponent();
-        _loc = ((App)Application.Current).GetService<ILocalizationService>();
+        _loc = ((App)Application.Current).GetService<LocalizationService>();
         _loc.LanguageChanged += OnLanguageChanged;
         Unloaded += (s, e) => _loc.LanguageChanged -= OnLanguageChanged;
     }
@@ -178,7 +178,7 @@ public sealed partial class WorkflowNodeControl : UserControl
 
         var isInput = node.NodeType == "external_input";
         var ports = isInput ? node.OutputPorts : node.InputPorts;
-        var dataTypes = new List<PortDataType> { PortDataType.Video, PortDataType.Audio, PortDataType.Subtitle, PortDataType.File, PortDataType.Generic };
+        var dataTypes = new List<PortDataType> { PortDataType.Video, PortDataType.Audio };
 
         // Header
         var header = new TextBlock

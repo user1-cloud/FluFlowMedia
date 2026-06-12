@@ -30,16 +30,16 @@ public partial class App : Application
     {
         var services = new ServiceCollection();
 
-        services.AddSingleton<ILocalizationService, LocalizationService>();
-        services.AddSingleton<ISettingsService, SettingsService>();
-        services.AddSingleton<IThemeService, ThemeService>();
-        services.AddSingleton<IFfmpegCommandBuilder, FfmpegCommandBuilder>();
-        services.AddSingleton<IFfmpegService, FfmpegService>();
-        services.AddSingleton<INavigationService, NavigationService>();
-        services.AddSingleton<IDialogService, DialogService>();
-        services.AddSingleton<IWorkflowProfileService, WorkflowProfileService>();
-        services.AddSingleton<ICustomNodeTemplateService, CustomNodeTemplateService>();
-        services.AddSingleton<IWorkflowExecutionService, WorkflowExecutionService>();
+        services.AddSingleton<LocalizationService>();
+        services.AddSingleton<SettingsService>();
+        services.AddSingleton<ThemeService>();
+        services.AddSingleton<FfmpegCommandBuilder>();
+        services.AddSingleton<FfmpegService>();
+        services.AddSingleton<NavigationService>();
+        services.AddSingleton<DialogService>();
+        services.AddSingleton<WorkflowProfileService>();
+        services.AddSingleton<CustomNodeTemplateService>();
+        services.AddSingleton<WorkflowExecutionService>();
 
         services.AddTransient<HomeViewModel>();
         services.AddTransient<SettingsViewModel>();

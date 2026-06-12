@@ -377,6 +377,10 @@
                         <FontIcon FontSize="12" Glyph="&#xE72C;" />
                     </Button>
                     <AppBarSeparator />
+                    <Button x:Name="BtnAutoLayout" Command="{x:Bind ViewModel.AutoLayoutCommand}" ToolTipService.ToolTip="Auto Layout">
+                        <FontIcon FontSize="12" Glyph="&#xE8A1;" />
+                    </Button>
+                    <AppBarSeparator />
 
                     <!-- Quick Parameters Dropdown -->
                     <Button x:Name="BtnQuickParams" Click="OnQuickParamsClick">
@@ -437,6 +441,31 @@
                         <Canvas.RenderTransform>
                             <CompositeTransform x:Name="CanvasTransform" />
                         </Canvas.RenderTransform>
+                        <!-- Nodes via ItemsControl (data-driven) -->
+                        <ItemsControl
+                            x:Name="NodeItemsControl"
+                            Width="4000"
+                            Height="4000"
+                            ItemsSource="{x:Bind ViewModel.Nodes}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <Canvas />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemContainerStyle>
+                                <Style TargetType="ContentPresenter">
+                                    <Setter Property="Canvas.Left" Value="{Binding CanvasX}" />
+                                    <Setter Property="Canvas.Top" Value="{Binding CanvasY}" />
+                                    <Setter Property="VerticalContentAlignment" Value="Top" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                </Style>
+                            </ItemsControl.ItemContainerStyle>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:WorkflowNode">
+                                    <controls:NodeControlHost Node="{Binding}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </Canvas>
                 </Grid>
 

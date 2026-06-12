@@ -3,20 +3,12 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace FluFlowMedia.Services;
 
-public interface IDialogService
-{
-    void SetWindow(Window window);
-    Task ShowMessageAsync(string title, string message);
-    Task<bool> ShowConfirmAsync(string title, string message);
-    Task<string?> ShowInputAsync(string title, string placeholder);
-}
-
-public class DialogService : IDialogService
+public class DialogService
 {
     private Window? _window;
-    private readonly ILocalizationService _loc;
+    private readonly LocalizationService _loc;
 
-    public DialogService(ILocalizationService loc)
+    public DialogService(LocalizationService loc)
     {
         _loc = loc;
     }

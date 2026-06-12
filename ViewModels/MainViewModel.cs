@@ -8,8 +8,8 @@ namespace FluFlowMedia.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
-    private readonly IThemeService _theme;
-    private readonly INavigationService _nav;
+    private readonly ThemeService _theme;
+    private readonly NavigationService _nav;
 
     [ObservableProperty]
     public partial NavigationDisplayMode NavDisplayMode { get; set; }
@@ -19,8 +19,8 @@ public partial class MainViewModel : ObservableObject
     public WorkflowEditorViewModel WorkflowEditorViewModel { get; }
 
     public MainViewModel(
-        IThemeService theme,
-        INavigationService nav,
+        ThemeService theme,
+        NavigationService nav,
         HomeViewModel homeVm,
         SettingsViewModel settingsVm,
         WorkflowEditorViewModel workflowVm)

@@ -2,13 +2,7 @@ using FluFlowMedia.Models;
 
 namespace FluFlowMedia.Services;
 
-public interface ISettingsService
-{
-    AppSettings LoadSettings();
-    void SaveSettings(AppSettings settings);
-}
-
-public class SettingsService : ISettingsService
+public class SettingsService
 {
     private const string FileName = "settings.json";
 

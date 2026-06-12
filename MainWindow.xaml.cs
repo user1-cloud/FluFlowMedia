@@ -28,13 +28,13 @@ public sealed partial class MainWindow : Window
         var appWindow = AppWindow.GetFromWindowId(windowId);
         appWindow.Title = "FluFlow Media";
 
-        app.GetService<IDialogService>().SetWindow(this);
-        var navService = app.GetService<INavigationService>();
+        app.GetService<DialogService>().SetWindow(this);
+        var navService = app.GetService<NavigationService>();
         navService.SetFrame(NavContentFrame);
         navService.SetNavigationView(NavView);
-        app.GetService<IThemeService>().Initialize(this);
+        app.GetService<ThemeService>().Initialize(this);
 
-        var loc = app.GetService<ILocalizationService>();
+        var loc = app.GetService<LocalizationService>();
         loc.LanguageChanged += OnLanguageChanged;
 
         NavContentFrame.Navigate(typeof(HomePage));
@@ -44,7 +44,7 @@ public sealed partial class MainWindow : Window
 
     private void OnLanguageChanged(string lang)
     {
-        var loc = ((App)Application.Current).GetService<ILocalizationService>();
+        var loc = ((App)Application.Current).GetService<LocalizationService>();
         NavHomeItem.Content = loc["MainWindow_Tab_Home.Content"];
         NavWorkflowItem.Content = loc["MainWindow_Tab_Workflow.Content"];
         NavSettingsItem.Content = loc["MainWindow_Tab_Settings.Content"];

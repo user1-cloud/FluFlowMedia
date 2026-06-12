@@ -239,18 +239,32 @@
                                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                                 BorderThickness="1"
                                 CornerRadius="8">
-                                <StackPanel Spacing="8">
-                                    <TextBlock FontWeight="SemiBold" Text="{x:Bind Name}" />
-                                    <TextBlock
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Style="{StaticResource CaptionTextBlockStyle}"
-                                        Text="{x:Bind Description}" />
-                                    <TextBlock
-                                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                        Style="{StaticResource CaptionTextBlockStyle}">
-                                        <Run x:Uid="HomePage_Modified" /><Run Text="{x:Bind ModifiedAt}" />
-                                    </TextBlock>
-                                </StackPanel>
+                                <Grid>
+                                    <StackPanel Spacing="8">
+                                        <TextBlock FontWeight="SemiBold" Text="{x:Bind Name}" />
+                                        <TextBlock
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                            Text="{x:Bind Description}" />
+                                        <TextBlock
+                                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                            Style="{StaticResource CaptionTextBlockStyle}">
+                                            <Run x:Uid="HomePage_Modified" /><Run Text="{x:Bind ModifiedAt}" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <Button
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Top"
+                                        Width="28"
+                                        Height="28"
+                                        Padding="0"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Click="OnDeleteProfileClick"
+                                        Tag="{x:Bind Id}">
+                                        <FontIcon FontSize="10" Glyph="&#xE74D;" />
+                                    </Button>
+                                </Grid>
                             </Border>
                         </DataTemplate>
                     </ListView.ItemTemplate>

@@ -3,14 +3,7 @@ using FluFlowMedia.Models;
 
 namespace FluFlowMedia.Services;
 
-public interface ICustomNodeTemplateService
-{
-    Task<List<NodeTemplate>> LoadAllAsync();
-    Task SaveAsync(NodeTemplate template);
-    Task DeleteAsync(string id);
-}
-
-public class CustomNodeTemplateService : ICustomNodeTemplateService
+public class CustomNodeTemplateService
 {
     private static string CustomNodesDir => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -44,6 +37,7 @@ public class CustomNodeTemplateService : ICustomNodeTemplateService
     public async Task SaveAsync(NodeTemplate template)
     {
         Directory.CreateDirectory(CustomNodesDir);
+        template.Version = DateTime.UtcNow.ToString("O");
         var id = template.NodeType.StartsWith("custom:")
             ? template.NodeType["custom:".Length..]
             : template.NodeType;

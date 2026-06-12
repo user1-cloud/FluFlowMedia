@@ -2,17 +2,7 @@ using Windows.Globalization;
 
 namespace FluFlowMedia.Services;
 
-public interface ILocalizationService
-{
-    string GetString(string key);
-    string this[string key] { get; }
-    string CurrentLanguage { get; }
-    void SetLanguage(string languageTag);
-    IReadOnlyList<(string Tag, string DisplayName)> AvailableLanguages { get; }
-    event Action<string>? LanguageChanged;
-}
-
-public class LocalizationService : ILocalizationService
+public class LocalizationService
 {
     private const string DefaultLanguage = "en-US";
 

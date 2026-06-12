@@ -10,14 +10,14 @@ namespace FluFlowMedia.Pages;
 
 public sealed partial class SettingsPage : Page
 {
-    private readonly ILocalizationService _loc;
+    private readonly LocalizationService _loc;
 
     public SettingsViewModel ViewModel { get; }
 
     public SettingsPage()
     {
         var app = (App)Application.Current;
-        _loc = app.GetService<ILocalizationService>();
+        _loc = app.GetService<LocalizationService>();
         ViewModel = app.GetService<SettingsViewModel>();
         InitializeComponent();
         ApplyLocalizedTexts();

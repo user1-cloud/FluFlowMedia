@@ -10,31 +10,15 @@ using NavigationViewPaneDisplayMode = Microsoft.UI.Xaml.Controls.NavigationViewP
 
 namespace FluFlowMedia.Services;
 
-public interface IThemeService
+public class ThemeService
 {
-    AppThemeMode ThemeMode { get; set; }
-    BackgroundMaterial WindowMaterial { get; set; }
-    string AccentColor { get; set; }
-    double CornerRadius { get; set; }
-    NavigationDisplayMode NavDisplayMode { get; set; }
-    string OutputDirectory { get; set; }
-    ElementTheme ActualTheme { get; }
-    SystemBackdrop? CurrentBackdrop { get; }
-    void Initialize(Window window);
-    void ApplyToWindow(Window window);
-    void ResetToDefaults();
-    event Action? ThemeChanged;
-}
-
-public class ThemeService : IThemeService
-{
-    private readonly ISettingsService _settings;
+    private readonly SettingsService _settings;
     private Window? _window;
     private AppSettings _currentSettings = new();
 
     public event Action? ThemeChanged;
 
-    public ThemeService(ISettingsService settings)
+    public ThemeService(SettingsService settings)
     {
         _settings = settings;
         _currentSettings = _settings.LoadSettings();

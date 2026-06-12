@@ -8,11 +8,11 @@ namespace FluFlowMedia.ViewModels;
 
 public partial class HomeViewModel : ObservableObject
 {
-    private readonly IFfmpegService _ffmpeg;
-    private readonly IWorkflowProfileService _profiles;
-    private readonly INavigationService _nav;
-    private readonly IDialogService _dialog;
-    private readonly ILocalizationService _loc;
+    private readonly FfmpegService _ffmpeg;
+    private readonly WorkflowProfileService _profiles;
+    private readonly NavigationService _nav;
+    private readonly DialogService _dialog;
+    private readonly LocalizationService _loc;
 
     [ObservableProperty]
     public partial ObservableCollection<WorkflowProfile> RecentProfiles { get; set; } = new();
@@ -29,7 +29,7 @@ public partial class HomeViewModel : ObservableObject
     [ObservableProperty]
     public partial double DownloadProgress { get; set; }
 
-    public HomeViewModel(IFfmpegService ffmpeg, IWorkflowProfileService profiles, INavigationService nav, IDialogService dialog, ILocalizationService loc)
+    public HomeViewModel(FfmpegService ffmpeg, WorkflowProfileService profiles, NavigationService nav, DialogService dialog, LocalizationService loc)
     {
         _ffmpeg = ffmpeg;
         _profiles = profiles;
@@ -97,6 +97,18 @@ public partial class HomeViewModel : ObservableObject
     private void OpenProfile(WorkflowProfile profile)
     {
         _nav.NavigateTo("WorkflowEditor", profile);
+    }
+
+    [RelayCommand]
+    private async Task DeleteProfileAsync(WorkflowProfile profile)
+    {
+        var confirmed = await _dialog.ShowConfirmAsync(
+            _loc["Home_DeleteProfileTitle"],
+            string.Format(_loc["Home_DeleteProfileMessage"], profile.Name));
+        if (!confirmed) return;
+
+        await _profiles.DeleteProfileAsync(profile.Id);
+        await LoadAsync();
     }
 
     [RelayCommand]

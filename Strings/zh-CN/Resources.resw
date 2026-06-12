@@ -30,6 +30,8 @@
   <data name="HomePage_RecentProfiles.Text" xml:space="preserve"><value>最近方案</value></data>
   <data name="HomePage_Modified.Text" xml:space="preserve"><value>修改时间: </value></data>
   <data name="HomePage_EmptyState.Text" xml:space="preserve"><value>暂无方案，新建一个开始使用吧。</value></data>
+  <data name="Home_DeleteProfileTitle" xml:space="preserve"><value>删除方案</value></data>
+  <data name="Home_DeleteProfileMessage" xml:space="preserve"><value>确定删除方案"{0}"？此操作不可撤销。</value></data>
 
   <!-- AboutPage -->
   <data name="AboutPage_Title.Text" xml:space="preserve"><value>关于</value></data>
@@ -165,6 +167,16 @@
   <data name="Node_loudnorm_Description" xml:space="preserve"><value>标准化音频响度 (EBU R128)</value></data>
   <data name="Node_adelay_DisplayName" xml:space="preserve"><value>音频延迟</value></data>
   <data name="Node_adelay_Description" xml:space="preserve"><value>延迟音频（毫秒）</value></data>
+  <data name="Node_hstack_DisplayName" xml:space="preserve"><value>水平拼接</value></data>
+  <data name="Node_hstack_Description" xml:space="preserve"><value>将多个视频水平并排拼接</value></data>
+  <data name="Node_vstack_DisplayName" xml:space="preserve"><value>垂直拼接</value></data>
+  <data name="Node_vstack_Description" xml:space="preserve"><value>将多个视频垂直上下拼接</value></data>
+  <data name="Node_overlay_DisplayName" xml:space="preserve"><value>叠加</value></data>
+  <data name="Node_overlay_Description" xml:space="preserve"><value>将一个视频叠加到另一个视频上</value></data>
+  <data name="Node_xstack_DisplayName" xml:space="preserve"><value>网格拼接</value></data>
+  <data name="Node_xstack_Description" xml:space="preserve"><value>将多个视频按自定义网格布局拼接</value></data>
+  <data name="Node_amix_DisplayName" xml:space="preserve"><value>音频混合</value></data>
+  <data name="Node_amix_Description" xml:space="preserve"><value>混合多个音频流</value></data>
   <data name="Node_file_output_DisplayName" xml:space="preserve"><value>文件输出</value></data>
   <data name="Node_file_output_Description" xml:space="preserve"><value>输出到文件</value></data>
   <data name="Node_audio_output_DisplayName" xml:space="preserve"><value>音频输出</value></data>
@@ -249,6 +261,7 @@
   <data name="CustomNode_DeleteConfirm.Title" xml:space="preserve"><value>删除自定义节点</value></data>
   <data name="CustomNode_DeleteConfirm.Message" xml:space="preserve"><value>确定删除此自定义节点？此操作不可撤销。</value></data>
   <data name="CustomNode_AtLeastOnePort" xml:space="preserve"><value>至少需要一个输入或输出端口。</value></data>
+  <data name="CustomNode_FilterTemplate.Header" xml:space="preserve"><value>滤镜模板</value></data>
 
   <!-- External Interface Nodes -->
   <data name="WorkflowEditor_CategoryExternalInterface.Text" xml:space="preserve"><value>接口</value></data>

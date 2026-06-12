@@ -8,7 +8,7 @@ namespace FluFlowMedia.Pages;
 
 public sealed partial class HomePage : Page
 {
-    private readonly ILocalizationService _loc;
+    private readonly LocalizationService _loc;
 
     public HomeViewModel ViewModel { get; }
 
@@ -16,7 +16,7 @@ public sealed partial class HomePage : Page
     {
         var app = (App)Application.Current;
         ViewModel = app.GetService<HomeViewModel>();
-        _loc = app.GetService<ILocalizationService>();
+        _loc = app.GetService<LocalizationService>();
         InitializeComponent();
 
         ApplyLocalizedTexts();
@@ -32,6 +32,16 @@ public sealed partial class HomePage : Page
     {
         if (e.ClickedItem is WorkflowProfile profile)
             ViewModel.OpenProfileCommand.Execute(profile);
+    }
+
+    private void OnDeleteProfileClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: string profileId })
+        {
+            var profile = ViewModel.RecentProfiles.FirstOrDefault(p => p.Id == profileId);
+            if (profile != null)
+                ViewModel.DeleteProfileCommand.Execute(profile);
+        }
     }
 
     private void ApplyLocalizedTexts()

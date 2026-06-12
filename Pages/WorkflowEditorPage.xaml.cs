@@ -17,7 +17,6 @@ namespace FluFlowMedia.Pages;
 public sealed partial class WorkflowEditorPage : Page
 {
     public WorkflowEditorViewModel ViewModel { get; }
-    private readonly Dictionary<string, WorkflowNodeControl> _nodeControls = new();
     private readonly Dictionary<string, Microsoft.UI.Xaml.Shapes.Path> _connectionPaths = new();
 
     private const double CanvasW = 4000;
@@ -41,13 +40,13 @@ public sealed partial class WorkflowEditorPage : Page
     private double _panStartX, _panStartY;
     private double _panOrigX, _panOrigY;
 
-    private readonly ILocalizationService _loc;
+    private readonly LocalizationService _loc;
 
     public WorkflowEditorPage()
     {
         var app = (App)Application.Current;
         ViewModel = app.GetService<WorkflowEditorViewModel>();
-        _loc = app.GetService<ILocalizationService>();
+        _loc = app.GetService<LocalizationService>();
         InitializeComponent();
 
         ApplyLocalizedTexts();
@@ -71,8 +70,9 @@ public sealed partial class WorkflowEditorPage : Page
                 UpdateCustomSectionVisibility();
         };
 
-        ViewModel.Nodes.CollectionChanged += (s, e) => RebuildCanvas();
-        ViewModel.Connections.CollectionChanged += (s, e) => RebuildCanvas();
+        // Nodes via ItemsControl — position containers when added
+        ViewModel.Nodes.CollectionChanged += OnNodesCollectionChanged;
+        ViewModel.Connections.CollectionChanged += (s, e) => RebuildConnections();
         ViewModel.QuickParameters.CollectionChanged += OnQuickParamsChanged;
         Loaded += OnLoaded;
         Unloaded += OnPageUnloaded;
@@ -116,45 +116,72 @@ public sealed partial class WorkflowEditorPage : Page
         await ViewModel.RefreshCustomNodesAsync();
         UpdatePublishedSectionVisibility();
         UpdateCustomSectionVisibility();
-        RebuildCanvas();
+        RebuildConnections();
         RebuildQuickParamsFlyout();
-        // Actively read current command — PropertyChanged may not fire if the VM
-        // singleton already holds the same value from a previous session.
         CommandPreview.Text = ViewModel.GeneratedCommand;
+
+        // Position nodes loaded from a profile
+        PositionAllNodes();
     }
 
-    // ──── Canvas rebuild ────
+    // ──── Node container positioning ────
 
-    private void RebuildCanvas()
+    private void OnNodesCollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
     {
-        NodeCanvas.Children.Clear();
-        _nodeControls.Clear();
+        if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add && e.NewItems != null)
+        {
+            foreach (WorkflowNode node in e.NewItems)
+                SchedulePositionNode(node);
+        }
+    }
+
+    private void SchedulePositionNode(WorkflowNode node)
+    {
+        if (TryPositionNode(node)) return;
+
+        EventHandler<object>? handler = null;
+        handler = (s, e) =>
+        {
+            if (TryPositionNode(node))
+                LayoutUpdated -= handler;
+        };
+        LayoutUpdated += handler;
+    }
+
+    private bool TryPositionNode(WorkflowNode node)
+    {
+        var cp = NodeItemsControl.ContainerFromItem(node) as UIElement;
+        if (cp == null) return false;
+        Canvas.SetLeft(cp, node.CanvasX);
+        Canvas.SetTop(cp, node.CanvasY);
+        return true;
+    }
+
+    private void PositionAllNodes()
+    {
+        foreach (var node in ViewModel.Nodes)
+            SchedulePositionNode(node);
+    }
+
+    // ──── Connections (code-behind — geometry depends on node layout) ────
+
+    private void RebuildConnections()
+    {
+        // Remove old connection paths
+        foreach (var path in _connectionPaths.Values)
+            NodeCanvas.Children.Remove(path);
         _connectionPaths.Clear();
 
-        // Draw nodes first so we can query their positions for connections
-        foreach (var node in ViewModel.Nodes)
-        {
-            var control = new WorkflowNodeControl { Node = node };
-            Canvas.SetLeft(control, node.CanvasX);
-            Canvas.SetTop(control, node.CanvasY);
-            control.PointerPressed += OnNodePointerPressed;
-            control.PointerMoved += OnNodePointerMoved;
-            control.PointerReleased += OnNodePointerReleased;
-            NodeCanvas.Children.Add(control);
-            _nodeControls[node.Id] = control;
-        }
-
-        // Force synchronous layout so TransformToVisual returns correct values
+        // Wait for node layout to settle
         NodeCanvas.UpdateLayout();
 
-        // Draw connections behind nodes
+        // Draw connections behind the ItemsControl (insert at index 0)
         foreach (var conn in ViewModel.Connections)
         {
             var path = CreateConnectionPath(conn);
             if (path != null)
             {
-                int insertIdx = 0;
-                NodeCanvas.Children.Insert(insertIdx, path);
+                NodeCanvas.Children.Insert(0, path);
                 _connectionPaths[conn.Id] = path;
             }
         }
@@ -174,6 +201,12 @@ public sealed partial class WorkflowEditorPage : Page
         }
     }
 
+    private static FrameworkElement? FindNodeControl(DependencyObject parent, string nodeId)
+    {
+        return FindVisualChildren<NodeControlHost>(parent)
+            .FirstOrDefault(c => c.Node != null && c.Node.Id == nodeId);
+    }
+
     private static Ellipse? FindPortEllipse(DependencyObject parent, string portId)
     {
         return FindVisualChildren<Ellipse>(parent)
@@ -182,8 +215,8 @@ public sealed partial class WorkflowEditorPage : Page
 
     private Point? GetPortCenter(WorkflowNode node, string portId)
     {
-        if (!_nodeControls.TryGetValue(node.Id, out var control))
-            return null;
+        var control = FindNodeControl(NodeItemsControl, node.Id);
+        if (control == null) return null;
 
         var ellipse = FindPortEllipse(control, portId);
         if (ellipse == null) return null;
@@ -201,14 +234,8 @@ public sealed partial class WorkflowEditorPage : Page
 
     // ──── Connection path geometry ────
 
-    private static Color GetPortDataTypeColor(PortDataType dataType) => dataType switch
-    {
-        PortDataType.Video => Color.FromArgb(255, 233, 30, 99),
-        PortDataType.Audio => Color.FromArgb(255, 0, 188, 212),
-        PortDataType.Subtitle => Color.FromArgb(255, 255, 152, 0),
-        PortDataType.File => Color.FromArgb(255, 139, 195, 74),
-        _ => Colors.Gray
-    };
+    private static Color GetPortDataTypeColor(PortDataType dataType)
+        => Converters.PortDataTypeToColorConverter.GetColor(dataType);
 
     private Microsoft.UI.Xaml.Shapes.Path? CreateConnectionPath(NodeConnection conn)
     {
@@ -307,20 +334,49 @@ public sealed partial class WorkflowEditorPage : Page
         return null;
     }
 
+    // ──── Node drag helpers (ItemsControl aware) ────
+
+    private WorkflowNode? FindNodeFromElement(DependencyObject? element)
+    {
+        while (element != null)
+        {
+            if (element is NodeControlHost host && host.Node != null)
+                return host.Node;
+            element = VisualTreeHelper.GetParent(element);
+        }
+        return null;
+    }
+
+    private void SetNodeCanvasPosition(WorkflowNode node, double x, double y)
+    {
+        var cp = NodeItemsControl.ContainerFromItem(node) as ContentPresenter;
+        if (cp != null)
+        {
+            Canvas.SetLeft(cp, x);
+            Canvas.SetTop(cp, y);
+        }
+        // Keep model in sync
+        node.CanvasX = x;
+        node.CanvasY = y;
+    }
+
     // ──── Node drag handlers ────
 
     private void OnNodePointerPressed(object sender, PointerRoutedEventArgs e)
     {
-        if (sender is not WorkflowNodeControl control || control.Node == null) return;
+        var originalSource = e.OriginalSource as DependencyObject;
 
-        // Port connection — any button
-        if (TryGetPortFromElement(e.OriginalSource as DependencyObject, out var port) && port != null)
+        // Check if clicking on a port (for connection)
+        if (TryGetPortFromElement(originalSource, out var port) && port != null)
         {
+            var node = FindNodeFromElement(originalSource);
+            if (node == null) return;
+
             _isConnecting = true;
             _connectionSourcePort = port;
             ViewModel.StartConnectionCommand.Execute(port.Id);
 
-            var portCenter = GetPortCenter(control.Node, port.Id);
+            var portCenter = GetPortCenter(node, port.Id);
             if (portCenter != null)
             {
                 var point = e.GetCurrentPoint(NodeCanvas);
@@ -343,24 +399,30 @@ public sealed partial class WorkflowEditorPage : Page
             return;
         }
 
-        // Only left-click drags nodes; right/middle click bubbles to canvas for panning
-        var pt = e.GetCurrentPoint(control);
+        // Find the node being clicked
+        var clickedNode = FindNodeFromElement(originalSource);
+        if (clickedNode == null) return;
+
+        // Only left-click drags nodes
+        var cp = NodeItemsControl.ContainerFromItem(clickedNode) as ContentPresenter;
+        if (cp == null) return;
+
+        var pt = e.GetCurrentPoint(cp);
         if (!pt.Properties.IsLeftButtonPressed)
         {
             e.Handled = false;
             return;
         }
 
-        // Left-click node drag
         e.Handled = true;
         _isDragging = true;
-        _draggingNodeId = control.Node.Id;
-        control.CapturePointer(e.Pointer);
+        _draggingNodeId = clickedNode.Id;
+        cp.CapturePointer(e.Pointer);
         var dragPoint = e.GetCurrentPoint(NodeCanvas);
         _dragStartX = dragPoint.Position.X;
         _dragStartY = dragPoint.Position.Y;
-        _nodeStartX = control.Node.CanvasX;
-        _nodeStartY = control.Node.CanvasY;
+        _nodeStartX = clickedNode.CanvasX;
+        _nodeStartY = clickedNode.CanvasY;
     }
 
     private void OnNodePointerMoved(object sender, PointerRoutedEventArgs e)
@@ -371,37 +433,44 @@ public sealed partial class WorkflowEditorPage : Page
         var dx = point.Position.X - _dragStartX;
         var dy = point.Position.Y - _dragStartY;
 
-        var control = _nodeControls.GetValueOrDefault(_draggingNodeId);
-        double nodeW = control?.Node.Width ?? 240;
-        double nodeH = control?.Node.Height ?? 120;
+        var node = ViewModel.Nodes.FirstOrDefault(n => n.Id == _draggingNodeId);
+        if (node == null) return;
+
+        double nodeW = node.Width;
+        double nodeH = node.Height;
         var (cx, cy) = ClampNodePosition(_nodeStartX + dx, _nodeStartY + dy, nodeW, nodeH);
 
         ViewModel.MoveNodeCommand.Execute((_draggingNodeId, cx, cy));
-
-        if (control != null)
-        {
-            Canvas.SetLeft(control, cx);
-            Canvas.SetTop(control, cy);
-        }
-
+        SetNodeCanvasPosition(node, cx, cy);
         UpdateConnectionPaths();
     }
 
     private void OnNodePointerReleased(object sender, PointerRoutedEventArgs e)
     {
-        if (_draggingNodeId != null && _nodeControls.TryGetValue(_draggingNodeId, out var ctrl))
-            ctrl.ReleasePointerCapture(e.Pointer);
+        if (_draggingNodeId != null)
+        {
+            var cp = NodeItemsControl.ContainerFromItem(
+                ViewModel.Nodes.FirstOrDefault(n => n.Id == _draggingNodeId)) as ContentPresenter;
+            if (cp != null)
+                cp.ReleasePointerCapture(e.Pointer);
+        }
         _isDragging = false;
         _draggingNodeId = null;
     }
 
-    // ──── Canvas handlers (connection drag) ────
+    // ──── Canvas handlers (connection drag, pan, node drag) ────
 
     private void OnCanvasPointerMoved(object sender, PointerRoutedEventArgs e)
     {
         if (_isPanning)
         {
             HandlePanMove(e);
+            return;
+        }
+
+        if (_isDragging)
+        {
+            OnNodePointerMoved(sender, e);
             return;
         }
 
@@ -426,6 +495,12 @@ public sealed partial class WorkflowEditorPage : Page
         {
             _isPanning = false;
             NodeCanvas.ReleasePointerCapture(e.Pointer);
+            return;
+        }
+
+        if (_isDragging)
+        {
+            OnNodePointerReleased(sender, e);
             return;
         }
 
@@ -529,7 +604,6 @@ public sealed partial class WorkflowEditorPage : Page
 
     private void OnCanvasWheel(object sender, PointerRoutedEventArgs e)
     {
-        // Use viewport coordinates (screen space) so anchor is consistent with TranslateX/Y
         var point = e.GetCurrentPoint(CanvasViewport);
         double delta = point.Properties.MouseWheelDelta;
         double factor = delta > 0 ? 1.15 : 1.0 / 1.15;
@@ -537,21 +611,18 @@ public sealed partial class WorkflowEditorPage : Page
         e.Handled = true;
     }
 
-    /// <summary>anchorX/Y must be in viewport (screen) coordinates.</summary>
     private void ZoomAt(double newScale, double anchorX, double anchorY)
     {
         newScale = Math.Clamp(newScale, MinZoom, MaxZoom);
         double oldScale = ViewModel.CanvasScale;
         if (Math.Abs(newScale - oldScale) < 0.001) return;
 
-        // Update scale first so TranslateX/Y are still at the old scale when we read them
         double oldTx = CanvasTransform.TranslateX;
         double oldTy = CanvasTransform.TranslateY;
 
         ViewModel.CanvasScale = newScale;
         ApplyZoom();
 
-        // Keep the viewport point under cursor fixed (all in screen space)
         double ratio = newScale / oldScale;
         CanvasTransform.TranslateX = anchorX - (anchorX - oldTx) * ratio;
         CanvasTransform.TranslateY = anchorY - (anchorY - oldTy) * ratio;
@@ -561,12 +632,67 @@ public sealed partial class WorkflowEditorPage : Page
 
     private void OnCanvasPointerPressed(object sender, PointerRoutedEventArgs e)
     {
-        var pt = e.GetCurrentPoint(CanvasViewport);
-        if (pt.Properties.IsLeftButtonPressed || pt.Properties.IsMiddleButtonPressed || pt.Properties.IsRightButtonPressed)
+        var originalSource = e.OriginalSource as DependencyObject;
+
+        // Check for node interaction first (port connection or node drag)
+        var node = FindNodeFromElement(originalSource);
+        if (node != null)
+        {
+            // Try port connection
+            if (TryGetPortFromElement(originalSource, out var port) && port != null)
+            {
+                _isConnecting = true;
+                _connectionSourcePort = port;
+                ViewModel.StartConnectionCommand.Execute(port.Id);
+
+                var portCenter = GetPortCenter(node, port.Id);
+                if (portCenter != null)
+                {
+                    var point = e.GetCurrentPoint(NodeCanvas);
+                    var rubberColor = GetPortDataTypeColor(port.DataType);
+                    rubberColor.A = 180;
+                    _rubberBandPath = new Microsoft.UI.Xaml.Shapes.Path
+                    {
+                        Stroke = new SolidColorBrush(rubberColor),
+                        StrokeThickness = 2,
+                        StrokeDashArray = new DoubleCollection { 4, 2 }
+                    };
+                    _rubberBandPath.Data = CreateBezierGeometry(
+                        (portCenter.Value.X, portCenter.Value.Y),
+                        (point.Position.X, point.Position.Y));
+                    NodeCanvas.Children.Add(_rubberBandPath);
+                }
+
+                NodeCanvas.CapturePointer(e.Pointer);
+                e.Handled = true;
+                return;
+            }
+
+            // Node drag (left button only)
+            var cp = NodeItemsControl.ContainerFromItem(node) as ContentPresenter;
+            var pt = e.GetCurrentPoint(cp ?? (UIElement)originalSource);
+            if (cp != null && pt.Properties.IsLeftButtonPressed)
+            {
+                e.Handled = true;
+                _isDragging = true;
+                _draggingNodeId = node.Id;
+                cp.CapturePointer(e.Pointer);
+                var dragPoint = e.GetCurrentPoint(NodeCanvas);
+                _dragStartX = dragPoint.Position.X;
+                _dragStartY = dragPoint.Position.Y;
+                _nodeStartX = node.CanvasX;
+                _nodeStartY = node.CanvasY;
+                return;
+            }
+        }
+
+        // Canvas pan (any button)
+        var canvasPt = e.GetCurrentPoint(CanvasViewport);
+        if (canvasPt.Properties.IsLeftButtonPressed || canvasPt.Properties.IsMiddleButtonPressed || canvasPt.Properties.IsRightButtonPressed)
         {
             _isPanning = true;
-            _panStartX = pt.Position.X;
-            _panStartY = pt.Position.Y;
+            _panStartX = canvasPt.Position.X;
+            _panStartY = canvasPt.Position.Y;
             _panOrigX = CanvasTransform.TranslateX;
             _panOrigY = CanvasTransform.TranslateY;
             NodeCanvas.CapturePointer(e.Pointer);
@@ -670,12 +796,12 @@ public sealed partial class WorkflowEditorPage : Page
         if (PublishedContent.Visibility == Visibility.Visible)
         {
             PublishedContent.Visibility = Visibility.Collapsed;
-            PublishedChevron.Glyph = ""; // ChevronRight
+            PublishedChevron.Glyph = "";
         }
         else
         {
             PublishedContent.Visibility = Visibility.Visible;
-            PublishedChevron.Glyph = ""; // ChevronDown
+            PublishedChevron.Glyph = "";
         }
     }
 
@@ -684,12 +810,12 @@ public sealed partial class WorkflowEditorPage : Page
         if (CustomContent.Visibility == Visibility.Visible)
         {
             CustomContent.Visibility = Visibility.Collapsed;
-            CustomChevron.Glyph = ""; // ChevronRight
+            CustomChevron.Glyph = "";
         }
         else
         {
             CustomContent.Visibility = Visibility.Visible;
-            CustomChevron.Glyph = ""; // ChevronDown
+            CustomChevron.Glyph = "";
         }
     }
 
@@ -752,7 +878,6 @@ public sealed partial class WorkflowEditorPage : Page
 
                 var section = new StackPanel { Spacing = 2 };
 
-                // Header: node name → param name
                 var header = new TextBlock
                 {
                     Text = $"{nodeName} → {qp.DisplayName}",
@@ -761,7 +886,6 @@ public sealed partial class WorkflowEditorPage : Page
                 };
                 section.Children.Add(header);
 
-                // Editor row
                 var editorRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
 
                 if (qp.IsDropdown && qp.DropdownOptions != null)
@@ -820,12 +944,6 @@ public sealed partial class WorkflowEditorPage : Page
     private void RebuildQuickParamsFlyout()
     {
         BuildQuickParamsFlyout();
-    }
-
-    private string GetParamLabel(string key)
-    {
-        var label = _loc[$"Param_{key}"];
-        return label.StartsWith("[[") ? key : label;
     }
 
     private void OnQuickParamRemoveClick(object sender, RoutedEventArgs e)

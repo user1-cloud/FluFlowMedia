@@ -8,8 +8,8 @@ namespace FluFlowMedia.ViewModels;
 
 public partial class SettingsViewModel : ObservableObject
 {
-    private readonly IThemeService _theme;
-    private readonly ILocalizationService _loc;
+    private readonly ThemeService _theme;
+    private readonly LocalizationService _loc;
 
     [ObservableProperty]
     public partial int SelectedThemeIndex { get; set; }
@@ -46,7 +46,7 @@ public partial class SettingsViewModel : ObservableObject
     public ObservableCollection<string> LanguageDisplayNames { get; } = new();
     public List<string> LanguageTags { get; } = new();
 
-    public SettingsViewModel(IThemeService theme, ILocalizationService loc)
+    public SettingsViewModel(ThemeService theme, LocalizationService loc)
     {
         _theme = theme;
         _loc = loc;

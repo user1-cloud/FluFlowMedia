@@ -11,14 +11,8 @@
                 <ResourceDictionary>
                     <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
                     <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
-                    <conv:AccentColorToBrushConverter x:Key="AccentColorToBrushConverter" />
-                    <conv:MaterialToIndexConverter x:Key="MaterialToIndexConverter" />
-                    <conv:ThemeToIndexConverter x:Key="ThemeToIndexConverter" />
-                    <conv:AccentToIndexConverter x:Key="AccentToIndexConverter" />
-                    <conv:NavDisplayModeToIndexConverter x:Key="NavDisplayModeToIndexConverter" />
                     <conv:NodeCategoryToColorConverter x:Key="NodeCategoryToColorConverter" />
                     <conv:PortDataTypeToColorConverter x:Key="PortDataTypeToColorConverter" />
-                    <conv:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
                     <conv:EmptyToVisibilityConverter x:Key="EmptyToVisibilityConverter" />
                     <conv:FfmpegStatusGlyphConverter x:Key="FfmpegStatusGlyphConverter" />
                 </ResourceDictionary>
